@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fluxo de Matrículas UNIT</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f0f4f8;
+    color: #333;
+    padding: 0 0 40px 0;
+  }
+
+  .header {
+    background: #005faa;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+
+  .logo-area {
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .logo-text-main {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #005faa;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  .logo-text-sub {
+    font-size: 0.55rem;
+    font-weight: 600;
+    color: #005faa;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .header-text { text-align: right; }
+  .header-text h1 { color: #fff; font-size: 1.25rem; font-weight: 700; }
+  .header-text p { color: #c9dff5; font-size: 0.82rem; margin-top: 4px; }
+
+  .accent-bar { height: 5px; background: #f5a800; }
+
+  .page-intro {
+    text-align: center;
+    padding: 22px 20px 8px 20px;
+    color: #4a6080;
+    font-size: 0.92rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    max-width: 1200px;
+    margin: 18px auto 0 auto;
+    padding: 0 20px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.13); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px;
+    cursor: pointer;
+    user-select: none;
+    border-left: 5px solid #005faa;
+    background: #f7fbff;
+    transition: background 0.2s;
+  }
+
+  .card-header:hover { background: #eaf3fc; }
+
+  .title-group { display: flex; align-items: center; gap: 10px; }
+  .icon { font-size: 1.35rem; }
+
+  .card-header h2 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #005faa;
+  }
+
+  .arrow {
+    font-size: 0.85rem;
+    color: #005faa;
+    font-weight: bold;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .arrow.rotated { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    padding: 6px 18px 20px 18px;
+    border-top: 3px solid #f5a800;
+    background: #fff;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #f5a800;
+    margin: 14px 0 4px 40px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 11px;
+  }
+
+  .step-number {
+    min-width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #005faa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-content h3 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1a3c5e;
+    margin-bottom: 3px;
+  }
+
+  .step-content p {
+    font-size: 0.82rem;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .step-content ul {
+    margin-top: 4px;
+    padding-left: 15px;
+  }
+
+  .step-content ul li {
+    font-size: 0.82rem;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  .step-content ul li.menor {
+    color: #005faa;
+    font-weight: 600;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-right: 3px;
+  }
+
+  .badge-green  { background: #e6f4ea; color: #2e7d32; }
+  .badge-red    { background: #fdecea; color: #c62828; }
+  .badge-blue   { background: #e3f0fb; color: #005faa; }
+  .badge-yellow { background: #fff8e1; color: #b37700; }
+
+  .divider {
+    height: 1px;
+    background: #f0f0f0;
+    margin: 8px 0 0 40px;
+  }
+
+  /* Cores por processo */
+  .card-enem  .card-header { border-color: #1a7a4a; }
+  .card-enem  .card-header h2 { color: #1a7a4a; }
+  .card-enem  .card-header .arrow { color: #1a7a4a; }
+  .card-enem  .step-number { background: #1a7a4a; }
+  .card-enem  .card-body { border-top-color: #1a7a4a; }
+
+  .card-simp  .card-header { border-color: #d17a00; }
+  .card-simp  .card-header h2 { color: #d17a00; }
+  .card-simp  .card-header .arrow { color: #d17a00; }
+  .card-simp  .step-number { background: #d17a00; }
+  .card-simp  .card-body { border-top-color: #d17a00; }
+
+  .card-ext   .card-header { border-color: #6a1b9a; }
+  .card-ext   .card-header h2 { color: #6a1b9a; }
+  .card-ext   .card-header .arrow { color: #6a1b9a; }
+  .card-ext   .step-number { background: #6a1b9a; }
+  .card-ext   .card-body { border-top-color: #6a1b9a; }
+
+  .card-gt    .card-header { border-color: #00796b; }
+  .card-gt    .card-header h2 { color: #00796b; }
+  .card-gt    .card-header .arrow { color: #00796b; }
+  .card-gt    .step-number { background: #00796b; }
+  .card-gt    .card-body { border-top-color: #00796b; }
+
+  .card-transf .card-header { border-color: #c62828; }
+  .card-transf .card-header h2 { color: #c62828; }
+  .card-transf .card-header .arrow { color: #c62828; }
+  .card-transf .step-number { background: #c62828; }
+  .card-transf .card-body { border-top-color: #c62828; }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.76rem;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-area">
+    <div class="logo-icon">🎓</div>
+    <div>
+      <div class="logo-text-main">Unit</div>
+      <div class="logo-text-sub">Centro Universitário<br>Tiradentes</div>
+    </div>
+  </div>
+  <div class="header-text">
+    <h1>Fluxo de Matrículas</h1>
+    <p>Grupo Tiradentes · Uso Interno</p>
+  </div>
+</div>
+<div class="accent-bar"></div>
+
+<p class="page-intro">Clique em cada processo para visualizar o passo a passo detalhado.</p>
+
+<div class="grid">
+
+  <!-- VESTIBULAR TRADICIONAL -->
+  <div class="card card-trad">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="title-group">
+        <span class="icon">🏫</span>
+        <h2>Vestibular Tradicional</h2>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Seleção</div>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Inscrição</h3>
+          <p>Aluno realiza a inscrição no site da instituição.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Prova Presencial</h3>
+          <p>Aluno comparece à instituição na data marcada e realiza a prova presencialmente.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Resultado</h3>
+          <p>Correção das provas e divulgação do resultado.</p>
+          <span class="badge badge-green">Aprovado → segue para matrícula</span>
+          <span class="badge badge-red">Reprovado → processo encerrado</span>
+        </div>
+      </div>
+
+      <div class="section-label">Matrícula</div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Apresentação de Documentos (Presencial)</h3>
+          <p>O aluno apresenta os documentos presencialmente no ato da matrícula. Não é necessário envio prévio.</p>
+          <ul>
+            <li>RG</li>
+            <li>Certificado de conclusão do Ensino Médio</li>
+            <li>Histórico do Ensino Médio</li>
+            <li>Ou declaração de conclusão do Ensino Médio</li>
+            <li class="menor">⚑ Se menor de idade: responsável deve apresentar documento de identificação com foto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>Análise dos Documentos</h3>
+          <p>Equipe confere legibilidade, autenticidade, completude e ausência de rasuras.</p>
+          <span class="badge badge-green">Validados → gerar contrato</span>
+          <span class="badge badge-red">Recusados → orientar o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h3>Fechamento da Matrícula</h3>
+          <p>Geração do contrato, assinatura/aceite e confirmação no sistema.</p>
+          <span class="badge badge-blue">✔ Matrícula concluída</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENEM -->
+  <div class="card card-enem">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="title-group">
+        <span class="icon">📝</span>
+        <h2>ENEM</h2>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Verificação da Nota</div>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Inscrição na Modalidade ENEM</h3>
+          <p>Aluno escolhe ingresso via ENEM e informa os dados das notas obtidas.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Verificação do ENEM</h3>
+          <ul>
+            <li>Confirmar se o ENEM é dos últimos 5 anos</li>
+            <li>Somar as 5 notas (4 áreas + redação)</li>
+            <li>Dividir a soma por 5 para obter a média</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Resultado</h3>
+          <span class="badge badge-green">Média ≥ 300 → aprovado para matrícula</span>
+          <span class="badge badge-red">Média menor que 300 → reprovado</span>
+        </div>
+      </div>
+
+      <div class="section-label">Matrícula</div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Envio de Documentos para Análise</h3>
+          <ul>
+            <li>RG</li>
+            <li>Certificado de conclusão do Ensino Médio</li>
+            <li>Histórico do Ensino Médio</li>
+            <li>Ou declaração de conclusão do Ensino Médio</li>
+            <li class="menor">⚑ Se menor de idade: responsável deve apresentar documento de identificação com foto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>Análise dos Documentos</h3>
+          <p>Conferir legibilidade, autenticidade, completude e ausência de rasuras.</p>
+          <span class="badge badge-green">Validados → gerar contrato</span>
+          <span class="badge badge-red">Recusados → contato com o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h3>Fechamento da Matrícula</h3>
+          <p>Geração do contrato, assinatura/aceite e confirmação no sistema.</p>
+          <span class="badge badge-blue">✔ Matrícula concluída</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIMPLIFICADO -->
+  <div class="card card-simp">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="title-group">
+        <span class="icon">💻</span>
+        <h2>Processo Simplificado</h2>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Seleção</div>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Inscrição</h3>
+          <p>Aluno realiza a inscrição no processo simplificado.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Prova Online</h3>
+          <p>Aluno realiza a prova online de casa ou de qualquer lugar.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Resultado</h3>
+          <p>Correção da prova e divulgação do resultado.</p>
+          <span class="badge badge-green">Aprovado → segue para matrícula</span>
+          <span class="badge badge-red">Reprovado → processo encerrado</span>
+        </div>
+      </div>
+
+      <div class="section-label">Matrícula</div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Envio de Documentos para Análise</h3>
+          <ul>
+            <li>RG</li>
+            <li>Certificado de conclusão do Ensino Médio</li>
+            <li>Histórico do Ensino Médio</li>
+            <li>Ou declaração de conclusão do Ensino Médio</li>
+            <li class="menor">⚑ Se menor de idade: responsável deve apresentar documento de identificação com foto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>Análise dos Documentos</h3>
+          <p>Conferir legibilidade, autenticidade, completude e ausência de rasuras.</p>
+          <span class="badge badge-green">Validados → gerar contrato</span>
+          <span class="badge badge-red">Recusados → contato com o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h3>Fechamento da Matrícula</h3>
+          <p>Geração do contrato, assinatura/aceite e confirmação no sistema.</p>
+          <span class="badge badge-blue">✔ Matrícula concluída</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTADOR EXTERNO -->
+  <div class="card card-ext">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="title-group">
+        <span class="icon">🎓</span>
+        <h2>Portador de Diploma Externo</h2>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Análise de Ingresso</div>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Entrega de Documentos Iniciais</h3>
+          <ul>
+            <li>Diploma da graduação concluída (outra instituição)</li>
+            <li>Histórico da graduação concluída</li>
+            <li>RG</li>
+            <li class="menor">⚑ Se menor de idade: responsável deve apresentar documento de identificação com foto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Análise do Diploma</h3>
+          <ul>
+            <li>Verificar selo de autenticidade no verso</li>
+            <li>Conferir assinaturas</li>
+            <li>Confirmar que é graduação de ensino superior válida</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Análise do Histórico da Graduação</h3>
+          <ul>
+            <li>Conferir correspondência com o diploma</li>
+            <li>Verificar legibilidade, completude e ausência de rasuras</li>
+          </ul>
+          <span class="badge badge-red">Problema → recusar e orientar o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Encaminhamento à Coordenação</h3>
+          <p>Processo enviado para análise de aproveitamento de estudos.</p>
+          <span class="badge badge-yellow">⏳ Processo na coordenação</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>Retorno da Coordenação</h3>
+          <p>Coordenação define disciplinas aproveitadas e período de ingresso. Processo retorna à matrícula.</p>
+        </div>
+      </div>
+
+      <div class="section-label">Matrícula</div>
+
+      <div class="step">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h3>Análise de Documentos de Matrícula</h3>
+          <ul>
+            <li>RG (novamente)</li>
+            <li>Certificado de conclusão do EM (em discussão se exigido)</li>
+            <li>Histórico ou declaração de conclusão do Ensino Médio</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">7</div>
+        <div class="step-content">
+          <h3>Decisão sobre Documentos</h3>
+          <span class="badge badge-green">Validados → gerar contrato</span>
+          <span class="badge badge-red">Recusados → contato com o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">8</div>
+        <div class="step-content">
+          <h3>Fechamento da Matrícula</h3>
+          <p>Geração do contrato, assinatura/aceite e confirmação no sistema.</p>
+          <span class="badge badge-blue">✔ Matrícula concluída</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTADOR GT -->
+  <div class="card card-gt">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="title-group">
+        <span class="icon">🏛️</span>
+        <h2>Portador de Diploma Interno (GT)</h2>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Análise de Ingresso</div>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Entrega de Documentos Iniciais</h3>
+          <ul>
+            <li>Diploma da graduação concluída (Grupo Tiradentes)</li>
+            <li>Histórico da graduação concluída</li>
+            <li>RG</li>
+            <li class="menor">⚑ Se menor de idade: responsável deve apresentar documento de identificação com foto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Análise Documental</h3>
+          <p>Diploma, histórico e RG conferidos quanto a autenticidade, assinaturas, legibilidade e ausência de rasuras.</p>
+          <span class="badge badge-red">Problema → recusar e orientar o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Encaminhamento à Coordenação</h3>
+          <p>Processo enviado para análise de aproveitamento de estudos.</p>
+          <span class="badge badge-yellow">⏳ Processo na coordenação</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Retorno da Coordenação</h3>
+          <p>Coordenação define disciplinas aproveitadas e período de ingresso. Processo retorna à matrícula.</p>
+        </div>
+      </div>
+
+      <div class="section-label">Matrícula</div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>Análise de Documentos de Matrícula</h3>
+          <ul>
+            <li>RG</li>
+            <li>Certificado de conclusão do EM (em discussão se exigido)</li>
+            <li>Histórico ou declaração de conclusão do Ensino Médio</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h3>Decisão sobre Documentos</h3>
+          <span class="badge badge-green">Validados → gerar contrato</span>
+          <span class="badge badge-red">Recusados → contato com o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">7</div>
+        <div class="step-content">
+          <h3>Fechamento da Matrícula</h3>
+          <p>Geração do contrato, assinatura/aceite e confirmação no sistema.</p>
+          <span class="badge badge-blue">✔ Matrícula concluída</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSFERÊNCIA EXTERNA -->
+  <div class="card card-transf">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="title-group">
+        <span class="icon">🔄</span>
+        <h2>Transferência Externa</h2>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Análise de Ingresso</div>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Entrega de Documentos Iniciais</h3>
+          <ul>
+            <li>Atestado de vínculo com outra instituição</li>
+            <li>Histórico do curso em andamento ou trancado</li>
+            <li>RG</li>
+            <li class="menor">⚑ Se menor de idade: responsável deve apresentar documento de identificação com foto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Verificação da Situação de Vínculo</h3>
+          <p>O vínculo deve estar em uma das situações:</p>
+          <span class="badge badge-blue">Cursando</span>
+          <span class="badge badge-blue">Matriculado</span>
+          <span class="badge badge-blue">Trancado</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Análise Inicial pela Matrícula</h3>
+          <p>Conferir autenticidade, legibilidade e completude dos documentos.</p>
+          <span class="badge badge-green">Ok → encaminhar à coordenação</span>
+          <span class="badge badge-red">Problema → contato com o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Encaminhamento à Coordenação</h3>
+          <p>Coordenação analisa histórico, define aproveitamento de estudos e período de ingresso.</p>
+          <span class="badge badge-yellow">⏳ Processo na coordenação</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>Retorno da Coordenação</h3>
+          <p>Processo retorna à matrícula com o parecer de aproveitamento e período definido.</p>
+        </div>
+      </div>
+
+      <div class="section-label">Matrícula</div>
+
+      <div class="step">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h3>Análise de Documentos de Matrícula</h3>
+          <ul>
+            <li>RG</li>
+            <li>Certificado de conclusão do Ensino Médio</li>
+            <li>Histórico ou declaração de conclusão do Ensino Médio</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">7</div>
+        <div class="step-content">
+          <h3>Decisão sobre Documentos</h3>
+          <span class="badge badge-green">Validados → gerar contrato</span>
+          <span class="badge badge-red">Recusados → contato com o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">8</div>
+        <div class="step-content">
+          <h3>Fechamento da Matrícula</h3>
+          <p>Geração do contrato, assinatura/aceite e confirmação no sistema.</p>
+          <span class="badge badge-blue">✔ Matrícula concluída</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEDICINA -->
+  <div class="card card-trad">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="title-group">
+        <span class="icon">🩺</span>
+        <h2>Vestibular de Medicina</h2>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Seleção</div>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Inscrição</h3>
+          <p>Aluno realiza a inscrição no site da instituição para o vestibular de Medicina.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Prova Presencial</h3>
+          <p>Aluno comparece à instituição na data marcada e realiza a prova presencialmente.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Resultado</h3>
+          <p>Correção das provas e divulgação do resultado.</p>
+          <span class="badge badge-green">Aprovado → segue para matrícula</span>
+          <span class="badge badge-red">Reprovado → processo encerrado</span>
+        </div>
+      </div>
+
+      <div class="section-label">Matrícula</div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Apresentação de Documentos (Presencial)</h3>
+          <p>O aluno apresenta os documentos presencialmente no ato da matrícula. Não é necessário envio prévio.</p>
+          <ul>
+            <li>RG</li>
+            <li>Certificado de conclusão do Ensino Médio</li>
+            <li>Histórico do Ensino Médio</li>
+            <li>Ou declaração de conclusão do Ensino Médio</li>
+            <li class="menor">⚑ Se menor de idade: responsável deve apresentar documento de identificação com foto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>Análise dos Documentos</h3>
+          <p>Equipe confere legibilidade, autenticidade, completude e ausência de rasuras.</p>
+          <span class="badge badge-green">Validados → gerar contrato</span>
+          <span class="badge badge-red">Recusados → orientar o aluno</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h3>Fechamento da Matrícula</h3>
+          <p>Geração do contrato, assinatura/aceite e confirmação no sistema.</p>
+          <span class="badge badge-blue">✔ Matrícula concluída</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>UNIT · Grupo Tiradentes · Fluxo de Matrículas · Uso Interno</footer>
+
+<script>
+  function toggle(header) {
+    var body = header.nextElementSibling;
+    var arrow = header.querySelector('.arrow');
+    var isOpen = body.style.display === 'block';
+
+    // Fecha todos
+    var allBodies = document.querySelectorAll('.card-body');
+    var allArrows = document.querySelectorAll('.arrow');
+    for (var i = 0; i < allBodies.length; i++) {
+      allBodies[i].style.display = 'none';
+    }
+    for (var j = 0; j < allArrows.length; j++) {
+      allArrows[j].classList.remove('rotated');
+    }
+
+    // Se estava fechado, abre
+    if (!isOpen) {
+      body.style.display = 'block';
+      arrow.classList.add('rotated');
+    }
+  }
+</script>
+
+</body>
+</html>
